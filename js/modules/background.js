@@ -208,6 +208,118 @@
             }
         }
 
+        function drawLightClouds(now) {
+            const t = now * 0.001;
+            const clouds = [
+                { start: 0.08, altitude: 0.15, scale: 1.0, speed: 7, phase: 0.4 },
+                { start: 0.52, altitude: 0.43, scale: 0.72, speed: 5, phase: 2.2 },
+                { start: 0.88, altitude: 0.25, scale: 0.86, speed: 6, phase: 4.1 },
+                { start: 0.24, altitude: 0.78, scale: 0.68, speed: 4, phase: 5.3 },
+                { start: 0.7, altitude: 0.62, scale: 0.62, speed: 5, phase: 1.5 },
+                { start: 0.4, altitude: 0.08, scale: 0.58, speed: 4, phase: 3.4 }
+            ];
+
+            clouds.forEach(cloud => {
+                const cloudWidth = 176 * cloud.scale;
+                const span = width + cloudWidth * 2;
+                const x = ((cloud.start * span + t * cloud.speed) % span) - cloudWidth;
+                const y = height * cloud.altitude + Math.sin(t * 0.55 + cloud.phase) * 7;
+
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.scale(cloud.scale, cloud.scale);
+
+                const fill = ctx.createLinearGradient(0, -30, 0, 30);
+                fill.addColorStop(0, 'rgba(255, 255, 255, 0.82)');
+                fill.addColorStop(0.62, 'rgba(255, 255, 255, 0.7)');
+                fill.addColorStop(1, 'rgba(191, 219, 254, 0.62)');
+
+                ctx.beginPath();
+                ctx.moveTo(-68, 20);
+                ctx.bezierCurveTo(-83, 8, -69, -4, -52, -2);
+                ctx.bezierCurveTo(-49, -21, -22, -24, -9, -8);
+                ctx.bezierCurveTo(1, -34, 39, -30, 48, -7);
+                ctx.bezierCurveTo(68, -18, 88, -2, 79, 13);
+                ctx.bezierCurveTo(101, 15, 97, 34, 73, 34);
+                ctx.lineTo(-45, 34);
+                ctx.bezierCurveTo(-64, 34, -76, 28, -68, 20);
+                ctx.closePath();
+                ctx.fillStyle = fill;
+                ctx.shadowColor = 'rgba(71, 133, 184, 0.16)';
+                ctx.shadowBlur = 13;
+                ctx.shadowOffsetY = 4;
+                ctx.fill();
+                ctx.shadowColor = 'transparent';
+                ctx.shadowBlur = 0;
+                ctx.lineWidth = 1.2;
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.78)';
+                ctx.stroke();
+                ctx.restore();
+            });
+        }
+
+        function drawLightBirds(now) {
+            const t = now * 0.001;
+            const birds = [
+                { start: 0.06, altitude: 0.19, speed: 13, phase: 0.2, size: 1.05, color: '#0284c7', direction: 1 },
+                { start: 0.27, altitude: 0.31, speed: 17, phase: 1.8, size: 0.82, color: '#7c3aed', direction: 1 },
+                { start: 0.52, altitude: 0.23, speed: 12, phase: 2.9, size: 0.95, color: '#d97706', direction: -1 },
+                { start: 0.76, altitude: 0.39, speed: 19, phase: 4.1, size: 1.08, color: '#0f766e', direction: 1 },
+                { start: 0.14, altitude: 0.55, speed: 15, phase: 5.2, size: 0.8, color: '#e11d48', direction: -1 },
+                { start: 0.43, altitude: 0.68, speed: 18, phase: 3.4, size: 1.0, color: '#2563eb', direction: 1 },
+                { start: 0.67, altitude: 0.57, speed: 14, phase: 0.9, size: 0.86, color: '#9333ea', direction: -1 },
+                { start: 0.91, altitude: 0.76, speed: 16, phase: 2.2, size: 0.92, color: '#0891b2', direction: 1 },
+                { start: 0.36, altitude: 0.12, speed: 16, phase: 1.1, size: 0.72, color: '#ca8a04', direction: -1 },
+                { start: 0.59, altitude: 0.46, speed: 13, phase: 4.8, size: 0.74, color: '#db2777', direction: 1 },
+                { start: 0.82, altitude: 0.63, speed: 17, phase: 3.8, size: 0.76, color: '#4f46e5', direction: -1 },
+                { start: 0.23, altitude: 0.84, speed: 12, phase: 5.7, size: 0.7, color: '#059669', direction: 1 },
+                { start: 0.48, altitude: 0.36, speed: 15, phase: 2.7, size: 0.72, color: '#ea580c', direction: -1 },
+                { start: 0.04, altitude: 0.72, speed: 13, phase: 0.6, size: 0.68, color: '#0891b2', direction: 1 }
+            ];
+
+            birds.forEach(bird => {
+                const span = width + 80;
+                const travel = ((bird.start * span + t * bird.speed * bird.direction) % span + span) % span;
+                const x = travel - 40;
+                const y = height * bird.altitude + Math.sin(t * 0.8 + bird.phase) * 11;
+                const flap = Math.sin(t * 5.2 + bird.phase) * 4;
+
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.scale(bird.size * bird.direction, bird.size);
+                ctx.globalAlpha = 0.88;
+                ctx.strokeStyle = bird.color;
+                ctx.fillStyle = bird.color;
+                ctx.lineWidth = 1.8;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                // A compact flying silhouette with gently flapping wings.
+                ctx.beginPath();
+                ctx.moveTo(-1, 0);
+                ctx.quadraticCurveTo(-5, -5 - flap, -11, -4 - flap);
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(5, -5 - flap, 11, -4 - flap);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.ellipse(0, 1, 4.2, 2, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(3, 0);
+                ctx.lineTo(7, 1);
+                ctx.lineTo(3, 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(-3, 1);
+                ctx.lineTo(-7, -1);
+                ctx.moveTo(-3, 2);
+                ctx.lineTo(-7, 4);
+                ctx.stroke();
+                ctx.restore();
+            });
+        }
+
         function drawLightAtmosphere(now) {
             const t = now * 0.001;
             const interactRadius = 175;
@@ -225,6 +337,12 @@
                     smoothCursorY += (cursorY - smoothCursorY) * 0.14;
                 }
             }
+
+            // Slowly drifting clouds sit behind the colorful birds.
+            drawLightClouds(now);
+
+            // Small colorful birds add a light, lively motion to this theme.
+            drawLightBirds(now);
 
             // 1. Interactive Dot-Matrix / Neural Wave
             for (let row = 0; row < gridRows; row++) {
