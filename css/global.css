@@ -30,8 +30,8 @@ body {
 
 html.light body {
     background:
-        radial-gradient(ellipse 85% 55% at 15% 5%, rgba(255, 255, 255, 0.85), transparent 60%),
-        radial-gradient(ellipse 75% 50% at 85% 85%, rgba(var(--link-rgb), 0.08), transparent 60%),
+        radial-gradient(ellipse 85% 55% at 15% 5%, rgba(var(--link-rgb), 0.16), transparent 60%),
+        radial-gradient(ellipse 75% 55% at 85% 82%, rgba(var(--accent-rgb), 0.13), transparent 60%),
         var(--bg-color);
     background-attachment: fixed;
 }
