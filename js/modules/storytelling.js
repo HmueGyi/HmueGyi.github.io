@@ -55,6 +55,7 @@
                 wheelMultiplier: 0.95
             });
         }
+        P.lenis = lenis;
 
         const gsap = window.gsap;
         const ScrollTrigger = window.ScrollTrigger;

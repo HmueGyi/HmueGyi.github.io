@@ -5,6 +5,43 @@
     box-sizing: border-box;
 }
 
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: portfolio-page-leave 300ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+    animation: portfolio-page-enter 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes portfolio-page-leave {
+    to {
+        opacity: 0;
+        transform: translateX(-4vw) scale(0.985);
+    }
+}
+
+@keyframes portfolio-page-enter {
+    from {
+        opacity: 0;
+        transform: translateX(7vw) scale(0.975);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 1ms;
+    }
+}
+
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 100px;

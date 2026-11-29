@@ -298,9 +298,10 @@ section h3 {
 }
 
 .project-card h4,
-.project-card .project-outcome,
+.project-card .project-summary,
 .project-card .project-tags,
-.project-card .project-link.btn {
+.project-card .project-link.btn,
+.project-card .project-more {
     transition: transform 0.35s var(--ease-out-expo), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.35s ease;
 }
 
@@ -308,7 +309,7 @@ section h3 {
     transform: translate3d(calc((var(--px, 0.5) - 0.5) * 9px), calc((var(--py, 0.5) - 0.5) * 6px - 2px), 0);
 }
 
-.project-card:hover .project-outcome {
+.project-card:hover .project-summary {
     transform: translate3d(calc((var(--px, 0.5) - 0.5) * 6px), calc((var(--py, 0.5) - 0.5) * 4px), 0);
 }
 
@@ -323,6 +324,14 @@ section h3 {
     margin: 0;
     text-align: left;
     line-height: 1.65;
+}
+
+.project-card .project-summary {
+    flex: 0 1 auto;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
 }
 
 .project-outcome {
@@ -377,6 +386,55 @@ section h3 {
     align-self: flex-start;
     font-size: 0.9rem;
     padding: 0.62rem 1.25rem;
+    background: linear-gradient(120deg, #0f766e, #0369a1);
+    border-color: rgba(56, 189, 248, 0.28);
+    color: #fff;
+    box-shadow: 0 7px 18px rgba(2, 132, 199, 0.2);
+}
+
+.project-card .project-link.btn:hover {
+    background: linear-gradient(120deg, #115e59, #075985);
+    color: #fff;
+    box-shadow: 0 11px 24px rgba(2, 132, 199, 0.28);
+}
+
+html.light .project-card .project-link.btn {
+    background: var(--button-bg);
+    border-color: rgba(var(--link-rgb), 0.26);
+    box-shadow: 0 7px 18px rgba(var(--link-rgb), 0.18);
+}
+
+html.light .project-card .project-link.btn:hover {
+    background: var(--button-hover-bg);
+}
+
+.project-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.15rem;
+    margin-top: 0.2rem;
+}
+
+.project-actions .project-link.btn {
+    margin-top: 0;
+    width: auto;
+    align-self: auto;
+}
+
+.project-more {
+    color: var(--link-color);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 0.45rem 0;
+}
+
+.project-more:hover,
+.project-more:focus-visible {
+    color: var(--link-hover-color);
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 @media (max-width: 480px) {

@@ -416,84 +416,95 @@
 
                 <article class="project-card" data-tilt data-reveal="slide-up">
                     <div class="project-inner">
+                        <div class="project-card-cover project-card-cover--empty" aria-hidden="true"></div>
                         <h4>ROS 2 Offline Voice Assistant</h4>
-                        <p>Kilo Bot listens continuously with Vosk, runs a local Llama model through Ollama and speaks
-                            with Piper. Voice activity detection lets it stop speaking when interrupted.</p>
-                        <p class="project-outcome"><strong>Outcome:</strong> a fully offline voice loop — no cloud API
-                            calls, interruptible mid-sentence.</p>
+                        <p class="project-summary">An offline ROS 2 voice assistant with local speech recognition, LLM replies, and interruptible speech.</p>
                         <div class="project-tags">
-                            <span>ROS 2</span><span>Ollama</span><span>Vosk</span><span>Piper TTS</span><span>VAD</span>
+                            <span>ROS 2</span><span>Ollama</span><span>Vosk</span>
                         </div>
-                        <a class="project-link btn" href="https://github.com/HmueGyi/LLM_ROS2"
+                        <div class="project-actions">
+                            <a class="project-link btn" href="https://github.com/HmueGyi/LLM_ROS2"
                             aria-label="View ROS 2 Offline Voice Assistant on GitHub" target="_blank"
                             rel="noopener noreferrer">View Project →</a>
+                            <a class="project-more" href="project.html?project=voice-assistant">See more <span aria-hidden="true">→</span></a>
+                        </div>
                     </div>
                 </article>
 
                 <article class="project-card" data-tilt data-reveal="slide-up">
                     <div class="project-inner">
-                        <h4>Facial Emotion Detection</h4>
-                        <p>Real-time webcam emotion inference using MediaPipe face detection and an EfficientNet-V2-S
-                            classifier trained with PyTorch. Includes a training notebook and evaluation results.</p>
-                        <p class="project-outcome"><strong>Outcome:</strong> live per-frame inference from a webcam
-                            with the whole training/eval path reproducible from one notebook.</p>
-                        <div class="project-tags">
-                            <span>MediaPipe</span><span>PyTorch</span><span>EfficientNet</span><span>Python</span>
+                        <div class="project-card-cover" aria-hidden="true">
+                            <img src="https://raw.githubusercontent.com/HmueGyi/6_facial_detection/main/results/random_validation_prediction.png"
+                                alt="" loading="lazy" decoding="async" />
                         </div>
-                        <a class="project-link btn" href="https://github.com/HmueGyi/6_facial_detection"
+                        <h4>Facial Emotion Detection</h4>
+                        <p class="project-summary">Recognize facial expressions from a live webcam with MediaPipe and an EfficientNet-V2-S model.</p>
+                        <div class="project-tags">
+                            <span>MediaPipe</span><span>PyTorch</span><span>EfficientNet</span>
+                        </div>
+                        <div class="project-actions">
+                            <a class="project-link btn" href="https://github.com/HmueGyi/6_facial_detection"
                             aria-label="View Facial Emotion Detection project on GitHub" target="_blank"
                             rel="noopener noreferrer">View Project →</a>
+                            <a class="project-more" href="project.html?project=facial-emotion">See more <span aria-hidden="true">→</span></a>
+                        </div>
                     </div>
                 </article>
 
                 <article class="project-card" data-tilt data-reveal="slide-up">
                     <div class="project-inner">
-                        <h4>Two-Wheel Robot Gazebo Simulation</h4>
-                        <p>A ROS 2 two-wheel robot simulation with Gazebo launch, configurable spawn position, and
-                            controller and velocity-command setup.</p>
-                        <p class="project-outcome"><strong>Outcome:</strong> a Gazebo simulation package that wires up
-                            robot spawning, joint and drive controllers, and velocity-command routing.</p>
-                        <div class="project-tags">
-                            <span>ROS 2</span><span>Gazebo</span><span>Robot Description</span>
-                            <span>Drive Controllers</span>
-                            <span>Simulation</span>
+                        <div class="project-card-cover" aria-hidden="true">
+                            <img src="https://raw.githubusercontent.com/HmueGyi/two_wheels_ros/main/assets/photo4.png"
+                                alt="" loading="lazy" decoding="async" />
                         </div>
-                        <a class="project-link btn"
-                            href="https://github.com/HmueGyi/two_wheels_ros/tree/main"
+                        <h4>Two-Wheel Robot Gazebo Simulation</h4>
+                        <p class="project-summary">A ROS 2 differential-drive robot simulation with Gazebo, LiDAR, IMU, and RViz.</p>
+                        <div class="project-tags">
+                            <span>ROS 2</span><span>Gazebo</span><span>RViz</span>
+                        </div>
+                        <div class="project-actions">
+                            <a class="project-link btn" href="https://github.com/HmueGyi/two_wheels_ros/tree/main"
                             aria-label="View Two-Wheel Robot Gazebo Simulation project on GitHub" target="_blank"
                             rel="noopener noreferrer">View Project →</a>
+                            <a class="project-more" href="project.html?project=two-wheel-robot">See more <span aria-hidden="true">→</span></a>
+                        </div>
                     </div>
                 </article>
 
                 <article class="project-card" data-tilt data-reveal="slide-up">
                     <div class="project-inner">
-                        <h4>Local VLM Image Captioning</h4>
-                        <p>Explore images and live camera feeds with local vision-language models through a browser
-                            UI, with inference options for Transformers, ONNX Runtime and llama.cpp.</p>
-                        <p class="project-outcome"><strong>Outcome:</strong> one UI, three runtimes — compare VLM
-                            quality against speed without rewriting the app.</p>
-                        <div class="project-tags">
-                            <span>VLM</span><span>Web UI</span><span>ONNX</span><span>llama.cpp</span>
+                        <div class="project-card-cover" aria-hidden="true">
+                            <img src="https://raw.githubusercontent.com/HmueGyi/VLM-image-captioning/main/assets/photo1.jpg"
+                                alt="" loading="lazy" decoding="async" />
                         </div>
-                        <a class="project-link btn" href="https://github.com/HmueGyi/VLM-image-captioning"
+                        <h4>Local VLM Image Captioning</h4>
+                        <p class="project-summary">Run local vision-language models on images and live camera feeds through one interface.</p>
+                        <div class="project-tags">
+                            <span>VLM</span><span>Web UI</span><span>llama.cpp</span>
+                        </div>
+                        <div class="project-actions">
+                            <a class="project-link btn" href="https://github.com/HmueGyi/VLM-image-captioning"
                             aria-label="View Local VLM Image Captioning on GitHub" target="_blank"
                             rel="noopener noreferrer">View Project →</a>
+                            <a class="project-more" href="project.html?project=vlm-captioning">See more <span aria-hidden="true">→</span></a>
+                        </div>
                     </div>
                 </article>
 
                 <article class="project-card" data-tilt data-reveal="slide-up">
                     <div class="project-inner">
+                        <div class="project-card-cover project-card-cover--empty" aria-hidden="true"></div>
                         <h4>YOLO Object Detection with ONNX</h4>
-                        <p>Run YOLOv8 detection on images, videos or webcam feeds using ONNX or PyTorch models, with
-                            CPU and CUDA setup options.</p>
-                        <p class="project-outcome"><strong>Outcome:</strong> the same detector runs on a laptop CPU or
-                            a CUDA GPU, with a documented switch between them.</p>
+                        <p class="project-summary">Detect objects in images, videos, and webcam feeds with YOLOv8 using ONNX or PyTorch.</p>
                         <div class="project-tags">
-                            <span>YOLOv8</span><span>ONNX</span><span>OpenCV</span><span>CUDA</span>
+                            <span>YOLOv8</span><span>ONNX</span><span>OpenCV</span>
                         </div>
-                        <a class="project-link btn" href="https://github.com/HmueGyi/ONNX_Object_Detection"
+                        <div class="project-actions">
+                            <a class="project-link btn" href="https://github.com/HmueGyi/ONNX_Object_Detection"
                             aria-label="View ONNX Object Detection project on GitHub" target="_blank"
                             rel="noopener noreferrer">View Project →</a>
+                            <a class="project-more" href="project.html?project=onnx-detection">See more <span aria-hidden="true">→</span></a>
+                        </div>
                     </div>
                 </article>
 

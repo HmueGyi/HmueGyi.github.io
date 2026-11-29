@@ -48,35 +48,35 @@
 }
 
 html.light {
-    /* Clear daylight: cool blue surfaces, deep ink and vivid azure-indigo accents */
-    --bg-color: #eaf1fb;
-    --text-color: #10213a;
-    --muted: #405575;
-    --link-color: #006eb8;
-    --link-hover-color: #00568f;
-    --link-rgb: 0, 110, 184;
-    --accent: #5146e5;
-    --accent-rgb: 81, 70, 229;
+    /* Clear daylight: ink navy, cool surfaces, and a unified blue-teal accent */
+    --bg-color: #f1f6fb;
+    --text-color: #14253e;
+    --muted: #4f6179;
+    --link-color: #0b6693;
+    --link-hover-color: #075477;
+    --link-rgb: 11, 102, 147;
+    --accent: #0f766e;
+    --accent-rgb: 15, 118, 110;
     --teal-rgb: 13, 148, 136;
 
-    --header-bg: rgba(249, 251, 255, 0.92);
-    --section-bg: rgba(255, 255, 255, 0.88);
-    --footer-bg: rgba(225, 235, 249, 0.94);
+    --header-bg: rgba(250, 252, 255, 0.94);
+    --section-bg: rgba(255, 255, 255, 0.92);
+    --footer-bg: rgba(226, 237, 247, 0.96);
 
-    --button-bg: linear-gradient(120deg, #006aa6, #5146e5);
-    --button-hover-bg: linear-gradient(120deg, #00568f, #4338ca);
+    --button-bg: linear-gradient(120deg, #0f766e, #0369a1);
+    --button-hover-bg: linear-gradient(120deg, #115e59, #075985);
 
     --glass-bg: rgba(255, 255, 255, 0.78);
-    --glass-bg-hover: rgba(255, 255, 255, 0.96);
-    --glass-border: rgba(30, 75, 135, 0.17);
+    --glass-bg-hover: rgba(255, 255, 255, 0.98);
+    --glass-border: rgba(28, 62, 99, 0.15);
     --glass-highlight: rgba(255, 255, 255, 0.98);
-    --card-elev: 0 18px 48px rgba(22, 52, 96, 0.1);
-    --shadow-3d: 0 24px 56px rgba(22, 52, 96, 0.15);
+    --card-elev: 0 18px 48px rgba(25, 53, 83, 0.09);
+    --shadow-3d: 0 24px 56px rgba(25, 53, 83, 0.14);
 
     --input-bg: rgba(255, 255, 255, 0.9);
     --input-focus-bg: #ffffff;
 
-    --project-card-bg: rgba(255, 255, 255, 0.94);
-    --project-card-shadow: 0 14px 36px rgba(22, 52, 96, 0.09);
-    --project-card-accent: radial-gradient(360px circle at var(--mx, 85%) var(--my, 15%), rgba(var(--link-rgb), 0.16), transparent 70%);
+    --project-card-bg: rgba(255, 255, 255, 0.96);
+    --project-card-shadow: 0 14px 36px rgba(25, 53, 83, 0.08);
+    --project-card-accent: radial-gradient(360px circle at var(--mx, 85%) var(--my, 15%), rgba(var(--link-rgb), 0.13), transparent 70%);
 }
